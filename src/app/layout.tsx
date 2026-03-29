@@ -17,10 +17,14 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "CommerceX",
+  title: "CommerceX AI | Analytics Dashboard",
   description: "Analytics portal for eCommerce operations",
   icons: {
-    icon: "/favicon.svg",
+    icon: [
+      { url: "/favicon-light.png", media: "(prefers-color-scheme: light)" },
+      { url: "/favicon-dark.png", media: "(prefers-color-scheme: dark)" },
+    ],
+    apple: "/favicon-dark.png",
   },
 };
 
