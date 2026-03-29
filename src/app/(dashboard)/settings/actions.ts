@@ -36,7 +36,7 @@ export async function sendInvite(
     const client = await clerkClient();
     await client.invitations.createInvitation({
       emailAddress: email,
-      redirectUrl: `${process.env.NEXT_PUBLIC_APP_URL}/sign-in`,
+      redirectUrl: `${process.env.NEXT_PUBLIC_APP_URL}/sign-up`,
       ignoreExisting: false,
     });
     return { success: true };
