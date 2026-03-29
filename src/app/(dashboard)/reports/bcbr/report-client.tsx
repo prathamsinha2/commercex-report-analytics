@@ -595,7 +595,7 @@ export function BCBRClient() {
   return (
     <div className="space-y-6">
       {/* Filter bar */}
-      <div className="animate-fade-up relative z-[60] flex flex-wrap items-center gap-3 rounded-xl border border-border/50 bg-card/60 backdrop-blur-sm p-4 shadow-sm">
+      <div className="animate-fade-up relative z-[60] flex flex-wrap items-center gap-3 rounded-xl border border-border/50 bg-card p-4 shadow-sm">
         <FilterDropdown
           label="Brand"
           value={brand}
@@ -665,7 +665,7 @@ export function BCBRClient() {
       </div>
 
       {noData ? (
-        <Card className="border border-border/50 bg-card/80 backdrop-blur-sm shadow-sm">
+        <Card className="border border-border/50 bg-card shadow-sm">
           <CardContent className="flex flex-col items-center justify-center py-20 gap-4">
             <div className="h-14 w-14 rounded-2xl bg-muted/50 flex items-center justify-center">
               <BarChart3 className="h-7 w-7 text-muted-foreground/40" />
@@ -682,7 +682,7 @@ export function BCBRClient() {
         <>
           {/* Row 1: Area chart (qty) + Donut (revenue share) */}
           <div className="grid gap-4 lg:grid-cols-3">
-            <Card className="border border-border/50 bg-card/80 backdrop-blur-sm shadow-sm lg:col-span-2">
+            <Card className="border border-border/50 bg-card shadow-sm lg:col-span-2">
               <CardHeader className="border-b border-border/40 pb-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
@@ -740,7 +740,7 @@ export function BCBRClient() {
               </CardContent>
             </Card>
 
-            <Card className="border border-border/50 bg-card/80 backdrop-blur-sm shadow-sm">
+            <Card className="border border-border/50 bg-card shadow-sm">
               <CardHeader className="border-b border-border/40 pb-3">
                 <div className="flex items-center gap-2">
                   <PieChartIcon className="h-4 w-4 text-primary/60" />
@@ -791,7 +791,7 @@ export function BCBRClient() {
 
           {/* Row 2: Revenue trend + MD% gauge */}
           <div className="grid gap-4 lg:grid-cols-3">
-            <Card className="border border-border/50 bg-card/80 backdrop-blur-sm shadow-sm lg:col-span-2">
+            <Card className="border border-border/50 bg-card shadow-sm lg:col-span-2">
               <CardHeader className="border-b border-border/40 pb-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
@@ -852,7 +852,7 @@ export function BCBRClient() {
 
             {/* MD% + ASP mini charts */}
             <div className="flex flex-col gap-4">
-              <Card className="border border-border/50 bg-card/80 backdrop-blur-sm shadow-sm flex-1">
+              <Card className="border border-border/50 bg-card shadow-sm flex-1">
                 <CardHeader className="pb-0 pt-4 px-5">
                   <div className="flex items-center gap-2">
                     <TrendingDown className="h-3.5 w-3.5 text-primary/60" />
@@ -887,7 +887,7 @@ export function BCBRClient() {
                 </CardContent>
               </Card>
 
-              <Card className="border border-border/50 bg-card/80 backdrop-blur-sm shadow-sm flex-1">
+              <Card className="border border-border/50 bg-card shadow-sm flex-1">
                 <CardHeader className="pb-0 pt-4 px-5">
                   <div className="flex items-center gap-2">
                     <Gauge className="h-3.5 w-3.5 text-primary/60" />
@@ -996,7 +996,7 @@ export function BCBRClient() {
           </div>
 
           {/* Row 4: Channel comparison bar */}
-          <Card className="border border-border/50 bg-card/80 backdrop-blur-sm shadow-sm">
+          <Card className="border border-border/50 bg-card shadow-sm">
             <CardHeader className="border-b border-border/40 pb-3">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
@@ -1047,7 +1047,7 @@ export function BCBRClient() {
       )}
 
       {/* Channel totals table */}
-      <Card className="border border-border/50 bg-card/80 backdrop-blur-sm shadow-sm">
+      <Card className="border border-border/50 bg-card shadow-sm">
         <CardHeader className="border-b border-border/40 pb-3">
           <div className="flex items-center gap-2">
             <BarChart3 className="h-4 w-4 text-primary/60" />
@@ -1064,7 +1064,7 @@ export function BCBRClient() {
       </Card>
 
       {/* Daily detail table */}
-      <Card className="border border-border/50 bg-card/80 backdrop-blur-sm shadow-sm">
+      <Card className="border border-border/50 bg-card shadow-sm">
         <CardHeader className="border-b border-border/40 pb-3">
           <div className="flex items-center gap-2">
             <Activity className="h-4 w-4 text-primary/60" />

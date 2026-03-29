@@ -10,7 +10,7 @@ interface ReportKPIProps {
 
 export function ReportKPI({ label, value, sub, icon: Icon }: ReportKPIProps) {
   return (
-    <Card className="kpi-card group relative overflow-hidden border border-border/50 bg-card/80 backdrop-blur-sm shadow-sm">
+    <Card className="kpi-card group relative overflow-hidden border border-border/50 bg-card shadow-sm">
       <div className="absolute top-0 left-0 h-[2px] w-full bg-gradient-to-r from-primary/60 via-primary/20 to-transparent" />
       <CardContent className="p-5">
         <div className="flex items-start justify-between mb-3">
