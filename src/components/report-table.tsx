@@ -124,7 +124,7 @@ export function ReportTable({
         </div>
       </div>
 
-      <div className="rounded-md border overflow-auto max-h-[500px]">
+      <div className="rounded-xl border border-border/50 overflow-auto max-h-[500px] bg-card/60 backdrop-blur-sm">
         <Table>
           <TableHeader>
             <TableRow>

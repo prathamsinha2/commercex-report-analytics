@@ -61,15 +61,38 @@ export interface BCBRData {
 
 // ── Main query ─────────────────────────────────────────
 
-export async function fetchBCBR(brand?: string): Promise<BCBRData> {
+export async function fetchBCBR(
+  brand?: string,
+  dateFrom?: string,
+  dateTo?: string
+): Promise<BCBRData> {
   // Get available brands
   const brandsResult = await pool.query(
     `SELECT DISTINCT data->>'Brand' as brand FROM raw_order_status WHERE data->>'Brand' IS NOT NULL ORDER BY 1`
   );
   const brands = brandsResult.rows.map((r) => r.brand as string);
 
-  const brandCondition = brand ? `AND data->>'Brand' = $1` : "";
-  const brandParams = brand ? [brand] : [];
+  // Build dynamic conditions and params
+  const conditions: string[] = [
+    `NULLIF(data->>'Channel Order Time', '') IS NOT NULL`,
+  ];
+  const params: string[] = [];
+  let paramIdx = 1;
+
+  if (brand) {
+    conditions.push(`data->>'Brand' = $${paramIdx++}`);
+    params.push(brand);
+  }
+  if (dateFrom) {
+    conditions.push(`(data->>'Channel Order Time')::date >= $${paramIdx++}::date`);
+    params.push(dateFrom);
+  }
+  if (dateTo) {
+    conditions.push(`(data->>'Channel Order Time')::date <= $${paramIdx++}::date`);
+    params.push(dateTo);
+  }
+
+  const whereClause = conditions.join(" AND ");
 
   // Daily orders by channel
   const ordersResult = await pool.query(
@@ -80,10 +103,10 @@ export async function fetchBCBR(brand?: string): Promise<BCBRData> {
       COALESCE(SUM((data->>'Order MRP Amount')::numeric), 0)::float as order_mrp,
       COALESCE(SUM((data->>'Order Amount')::numeric), 0)::float as order_amount
     FROM raw_order_status
-    WHERE NULLIF(data->>'Channel Order Time', '') IS NOT NULL ${brandCondition}
+    WHERE ${whereClause}
     GROUP BY 1, 2
     ORDER BY 1`,
-    brandParams
+    params
   );
 
   // Channel inventory (latest snapshot — not date-based), filtered by brand
@@ -97,7 +120,7 @@ export async function fetchBCBR(brand?: string): Promise<BCBRData> {
     FROM raw_channel_inventory
     ${inventoryBrandCondition}
     GROUP BY data->>'Sales Channel'`,
-    brandParams
+    brand ? [brand] : []
   );
 
   // Normalise inventory
@@ -138,7 +161,7 @@ export async function fetchBCBR(brand?: string): Promise<BCBRData> {
     { qty: number; mrp: number; amt: number }
   >();
 
-  for (const [date, dayMap] of [...dateChannelMap.entries()].sort()) {
+  for (const [date, dayMap] of [...dateChannelMap.entries()].sort(([a], [b]) => new Date(a).getTime() - new Date(b).getTime())) {
     const channelMetrics: Record<string, ChannelMetrics> = {};
     let dayQty = 0;
     let dayMrp = 0;

@@ -70,43 +70,51 @@ export function AppSidebar() {
 
   return (
     <Sidebar>
-      <SidebarHeader className="border-b border-sidebar-border px-4 py-4">
-        <Link href="/" className="flex items-center">
+      <SidebarHeader className="border-b border-sidebar-border px-5 py-5">
+        <Link href="/" className="flex items-center gap-2 no-underline">
           <Image
             src="/logo-light.png"
             alt="commerceX"
-            width={150}
-            height={14}
-            className="h-auto"
+            width={140}
+            height={13}
+            className="h-auto opacity-90 hover:opacity-100 transition-opacity"
             priority
           />
         </Link>
       </SidebarHeader>
 
-      <SidebarContent>
+      <SidebarContent className="px-2 pt-2">
         {navItems.map((group) => (
           <SidebarGroup key={group.label}>
-            <SidebarGroupLabel>{group.label}</SidebarGroupLabel>
+            <SidebarGroupLabel className="text-[10px] font-bold uppercase tracking-[0.15em] text-sidebar-foreground/30 px-3 mb-1">
+              {group.label}
+            </SidebarGroupLabel>
             <SidebarGroupContent>
               <SidebarMenu>
-                {group.items.map((item) => (
-                  <SidebarMenuItem key={item.href}>
-                    <SidebarMenuButton
-                      render={<Link href={item.href} />}
-                      isActive={pathname === item.href}
-                    >
-                      <item.icon className="h-4 w-4" />
-                      <span>{item.title}</span>
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
-                ))}
+                {group.items.map((item) => {
+                  const active = pathname === item.href;
+                  return (
+                    <SidebarMenuItem key={item.href}>
+                      <SidebarMenuButton
+                        render={<Link href={item.href} className="no-underline" />}
+                        isActive={active}
+                        className={active ? "sidebar-active-glow" : ""}
+                      >
+                        <item.icon className={`h-4 w-4 ${active ? "text-primary" : ""}`} />
+                        <span className={`text-[13px] ${active ? "font-semibold" : "font-medium"}`}>
+                          {item.title}
+                        </span>
+                      </SidebarMenuButton>
+                    </SidebarMenuItem>
+                  );
+                })}
               </SidebarMenu>
             </SidebarGroupContent>
           </SidebarGroup>
         ))}
       </SidebarContent>
 
-      <SidebarFooter className="border-t p-4">
+      <SidebarFooter className="border-t border-sidebar-border p-4">
         <UserButton />
       </SidebarFooter>
     </Sidebar>
